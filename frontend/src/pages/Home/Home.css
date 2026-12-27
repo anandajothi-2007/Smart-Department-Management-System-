@@ -1,0 +1,42 @@
+.home-page {
+  background: var(--cream);
+}
+
+.home-section {
+  padding: 82px clamp(20px, 5vw, 72px);
+}
+
+.section-heading {
+  max-width: 800px;
+  margin: 0 auto 38px;
+  text-align: center;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: var(--navy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.12;
+}
+
+.section-heading h2::after {
+  content: "";
+  width: 76px;
+  height: 3px;
+  margin: 14px auto 0;
+  display: block;
+  background: var(--amber);
+}
+
+.section-heading p {
+  margin: 14px 0 0;
+  color: rgba(20, 33, 61, 0.72);
+  line-height: 1.7;
+}
+
+@media (max-width: 640px) {
+  .home-section {
+    padding: 58px 16px;
+  }
+}

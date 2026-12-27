@@ -1,0 +1,14 @@
+import { useState } from 'react'
+import { FaEnvelope, FaGithub, FaInstagram, FaLinkedin, FaMapMarkerAlt, FaPhone } from 'react-icons/fa'
+import { apiRequest } from '../../services/api'
+import './Contact.css'
+
+export default function Contact() {
+ const [form,setForm]=useState({name:'',email:'',subject:'',message:''}); const [success,setSuccess]=useState('')
+ const submit=async e=>{e.preventDefault(); if(!form.name||!form.email||!form.subject||!form.message){setSuccess('Please complete every field.');return} try {await apiRequest('contact.php',{method:'POST',body:JSON.stringify(form)}); setSuccess('Thank you. Your message was submitted successfully.'); setForm({name:'',email:'',subject:'',message:''})} catch(error) {setSuccess(error.message)}}
+ return <div className="contact-page"><header className="contact-header"><p>Department Contact</p><h1>Contact Us</h1></header>
+  <section className="contact-grid"><div className="contact-details"><h2>Department Information</h2><div><FaMapMarkerAlt /><p><b>Department Room</b><br/>A1I05</p></div><div><FaMapMarkerAlt /><p><b>Address</b><br/>Ayyanar Kovil Road, North Venganallur Village, Rajapalayam, Virudhunagar District, Tamil Nadu – 626117.</p></div><div><FaPhone /><p><b>Main Landline</b><br/><a href="tel:+914563233400">04563 233400</a></p></div><div><FaPhone /><p><b>Admissions Cell</b><br/><a href="tel:+917339673401">+91 73396 73401</a></p></div><div><FaEnvelope /><p><b>Email</b><br/><a href="mailto:rit@ritrjpm.ac.in">rit@ritrjpm.ac.in</a><br/><a href="mailto:rit.rjpm@gmail.com">rit.rjpm@gmail.com</a><br/><a href="mailto:mpandi@ritrjpm.ac.in">mpandi@ritrjpm.ac.in</a></p></div><div className="contact-social"><a href="https://www.linkedin.com/in/artificial-intelligence-and-machine-learning-a7aa99449" target="_blank" rel="noreferrer"><FaLinkedin /></a><a href="https://github.com/Ramco-Institute-of-Technology" target="_blank" rel="noreferrer"><FaGithub /></a><a href="https://www.instagram.com/rit_aiml_rjpm/" target="_blank" rel="noreferrer"><FaInstagram /></a></div></div>
+   <div className="contact-form-card"><h2>Send a Message</h2><form onSubmit={submit}><label>Name<input value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></label><label>Email<input type="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})}/></label><label>Subject<input value={form.subject} onChange={e=>setForm({...form,subject:e.target.value})}/></label><label>Message<textarea rows="6" value={form.message} onChange={e=>setForm({...form,message:e.target.value})}/></label><button type="submit">Submit</button>{success&&<p className="contact-success" role="status">{success}</p>}</form></div></section>
+  <section className="contact-map"><iframe title="RIT location map" src="https://www.google.com/maps?q=Ayyanar+Kovil+Road+Rajapalayam+Tamil+Nadu&output=embed" loading="lazy"/></section>
+ </div>
+}
