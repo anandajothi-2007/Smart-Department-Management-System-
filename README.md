@@ -1,64 +1,53 @@
-<<<<<<< HEAD
-# RIT CSE (AI & ML) Department Website
+# Smart Department Management System
 
-## Project structure
+## RIT CSE (AI & ML) Department Website
 
-- `frontend/` - React + Vite public website and student portal interface
-- `backend/` - PHP PDO API, authentication middleware, upload handling and MySQL setup
-- `C:\xampp\htdocs\rit-aiml-backend\` - deployed XAMPP copy of the backend
+A web-based Smart Department Management System designed to simplify and digitize department-level academic and administrative activities.
 
-## Start the project
+## Project Structure
 
-1. Start Apache and MySQL from XAMPP.
-2. Open:
-   - Frontend: `http://localhost:5173`
-   - Backend: `http://localhost/rit-aiml-backend/`
-   - phpMyAdmin: `http://localhost/phpmyadmin`
-3. Initialize the database:
-   - `http://localhost/rit-aiml-backend/setup.php`
-   - Database: `rit_aiml_department`
+- `frontend/` – React + Vite public website and student portal interface.
+- `backend/` – PHP PDO API, authentication middleware, upload handling and MySQL setup.
 
-## Run the frontend
+## Technologies Used
+
+- Frontend: React.js, HTML, CSS, JavaScript
+- Backend: PHP
+- Database: MySQL
+- Development Tools: VS Code, XAMPP, Git and GitHub
+
+## How to Run the Project
+
+1. Start Apache and MySQL using XAMPP.
+2. Start the frontend:
 
 ```powershell
-cd "D:\CSE(AIML)\frontend"
+cd frontend
 npm install
-npm run dev -- --host 0.0.0.0
-npm run build
+npm run dev
 ```
 
-## PHP syntax and API checks
+3. Access the frontend at `http://localhost:5173`.
+4. Access the backend at `http://localhost/rit-aiml-backend/`.
+5. Open phpMyAdmin at `http://localhost/phpmyadmin`.
 
-```powershell
-Get-ChildItem "D:\CSE(AIML)\backend" -Recurse -Filter *.php |
-  ForEach-Object { & "C:\xampp\php\php.exe" -l $_.FullName }
+## Database
 
-curl.exe http://localhost/rit-aiml-backend/api/faculty.php
-curl.exe http://localhost/rit-aiml-backend/setup.php
-```
-
-## Database credentials
-
-The PHP configuration uses local XAMPP defaults:
-
-- Host: `127.0.0.1`
-- Port: `3306`
 - Database: `rit_aiml_department`
-- Username: `root`
-- Password: empty
+- DB Host: `127.0.0.1`
+- DB Port: `3306`
 
-Environment variables can override these values: `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD`.
+Run the database setup through:
 
-## Development login accounts
+`http://localhost/rit-aiml-backend/setup.php`
 
-These accounts are inserted only when the `users` table is empty:
+## Project Objective
 
-| Role | Identifier | Password |
-|---|---|---|
-| Student | `22CS001` | `RITStudent@2026` |
-| Faculty | `FAC001` | `RITFaculty@2026` |
-| HOD | `HOD001` | `RITHOD@2026` |
-| Admin | `admin` | `RITAdmin@2026` |
-=======
-# Smart-Department-Management-System
->>>>>>> fa6b2dce5eba28066dc58b74d4e22268382182eb
+To provide a centralized digital platform for students, faculty members, HOD and administrators to manage department information and academic activities efficiently.
+
+## Developer
+
+**Ananda Jothi R**
+
+Ramco Institute of Technology  
+CSE (AI & ML)
