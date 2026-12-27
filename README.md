@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # RIT CSE (AI & ML) Department Website
 
 ## Project structure
@@ -58,3 +59,6 @@ These accounts are inserted only when the `users` table is empty:
 | Faculty | `FAC001` | `RITFaculty@2026` |
 | HOD | `HOD001` | `RITHOD@2026` |
 | Admin | `admin` | `RITAdmin@2026` |
+=======
+# Smart-Department-Management-System
+>>>>>>> fa6b2dce5eba28066dc58b74d4e22268382182eb
